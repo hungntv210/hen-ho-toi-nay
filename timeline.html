@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#A62420">
+  <title>MALA Lẩu Đài Loan &amp; Lộ Trình Tầng B2 · 18/12/2026</title>
+  <meta name="description" content="Thước thời gian tương tác tầng B2 Royal City, chặng 1 ăn lẩu MALA lúc 20:00 trên nền đỏ đặc trưng và lối đi bộ sang rạp CGV.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body class="page-mala">
+  <header class="site-header">
+    <div class="masthead-meta">
+      <div class="wrap masthead-meta-inner">
+        <span class="masthead-date">Thứ Sáu, 18 tháng 12, 2026</span>
+        <span class="masthead-place">Vincom Mega Mall Royal City · 72A Nguyễn Trãi</span>
+        <span class="masthead-countdown" id="masthead-countdown" aria-live="polite">Còn --:--:-- tới 20:00</span>
+      </div>
+    </div>
+    <nav class="wrap site-nav-row" aria-label="Điều hướng các trang">
+      <ul class="site-nav-list">
+        <li><a class="site-nav-link" href="./index.html"><span class="nav-num">01</span><span>Thư mời</span></a></li>
+        <li><a class="site-nav-link" href="./timeline.html" aria-current="page"><span class="nav-num">02</span><span>Lộ trình</span></a></li>
+        <li><a class="site-nav-link" href="./cinema.html"><span class="nav-num">03</span><span>Vé phim</span></a></li>
+        <li><a class="site-nav-link" href="./rsvp.html"><span class="nav-num">04</span><span>Chốt kèo</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="wrap timeline-console" aria-labelledby="timeline-heading">
+      <div class="console-header">
+        <h1 class="page-title" id="timeline-heading">Lộ trình buổi tối · Tầng B2 Royal City</h1>
+        <div class="sim-readout" aria-live="polite">
+          <span class="sim-clock" id="sim-clock">20:00</span>
+          <span id="sim-status">Đang nhúng lẩu tại MALA (Khu R6)</span>
+        </div>
+      </div>
+
+      <div class="ruler-deck">
+        <div class="ruler-scale">
+          <div class="ruler-labels" aria-hidden="true">
+            <span>20:00</span>
+            <span>21:00</span>
+            <span>22:15</span>
+            <span>22:50</span>
+            <span>00:00</span>
+            <span>01:20</span>
+          </div>
+          <div class="ruler-track-wrap" aria-hidden="true">
+            <div class="ruler-ticks"></div>
+            <div class="ruler-segments">
+              <span class="seg-mala"></span>
+              <span class="seg-walk"></span>
+              <span class="seg-cinema"></span>
+            </div>
+            <div class="ruler-needle" id="ruler-needle"></div>
+          </div>
+        </div>
+
+        <div class="scrubber-row">
+          <label for="time-scrubber" class="scrubber-label">Kéo xem tiến trình từ 20:00 tới 01:20:</label>
+          <input
+            type="range"
+            id="time-scrubber"
+            class="time-scrubber"
+            min="0"
+            max="320"
+            step="5"
+            value="0"
+          >
+        </div>
+
+        <div class="route-svg-wrap">
+          <svg class="route-svg" viewBox="0 0 920 74" role="img" aria-label="Sơ đồ di chuyển tầng B2 từ khu R6 MALA sang khu R4 CGV">
+            <line x1="86" y1="32" x2="834" y2="32" stroke="#241614" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="6 6" />
+            <line id="route-progress-line" x1="86" y1="32" x2="86" y2="32" stroke="#241614" stroke-width="2.5" />
+
+            <circle cx="86" cy="32" r="8" fill="#B62A24" />
+            <text x="86" y="60" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="600" fill="#241614">Khu R6 · MALA (20:00)</text>
+
+            <path d="M460 39s-7-4.5-7-9c0-2.1 1.7-3.8 3.8-3.8 1.3 0 2.4.7 3.2 1.8.8-1.1 1.9-1.8 3.2-1.8 2.1 0 3.8 1.7 3.8 3.8 0 4.5-7 9-7 9Z" fill="#B62A24" />
+            <text x="460" y="18" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#634B46">Cùng tầng B2 · ~4 phút đi bộ cùng nhau</text>
+
+            <circle cx="834" cy="32" r="8" fill="#14593E" />
+            <text x="834" y="60" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="600" fill="#241614">Khu R4 · CGV (22:50)</text>
+
+            <g id="route-marker" transform="translate(86, 32)">
+              <circle cx="0" cy="0" r="11" fill="#FFF8F0" stroke="#241614" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="4" fill="#B62A24" id="route-marker-core" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="station-tabs" role="group" aria-label="Chọn nhanh chặng thời gian">
+        <button type="button" class="station-btn" data-station="1" data-mins="0" aria-pressed="true">
+          <span class="station-btn-time">01 · 20:00</span>
+          <span class="station-btn-name">Ăn lẩu MALA · B2-R6</span>
+        </button>
+        <button type="button" class="station-btn" data-station="2" data-mins="135" aria-pressed="false">
+          <span class="station-btn-time">02 · 22:15</span>
+          <span class="station-btn-name">Dạo tầng B2 · R6 sang R4</span>
+        </button>
+        <button type="button" class="station-btn" data-station="3" data-mins="170" aria-pressed="false">
+          <span class="station-btn-time">03 · 22:50</span>
+          <span class="station-btn-name">Avengers: Doomsday · CGV</span>
+        </button>
+      </div>
+
+      <div class="cinema-jump-bar" id="cinema-jump-bar" aria-live="polite">
+        <span>Chặng 03 diễn ra tại rạp CGV Royal City (Khu R4) lúc 22:50.</span>
+        <a class="cinema-jump-link" href="./cinema.html">
+          <span>Mở trang vé suất chiếu 22:50</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 01: MALA HOTPOT -->
+    <article id="chapter-1" class="chapter-mala is-active-chapter" aria-labelledby="mala-heading">
+      <div class="wrap chapter-split">
+        <div>
+          <div class="chapter-eyebrow-row">
+            <span>Chặng 01 · Tầng B2, Khu R6</span>
+            <span class="chapter-active-tag">Đang chọn trên thước</span>
+          </div>
+          <p class="folio-time">20:00</p>
+          <h2 class="chapter-heading" id="mala-heading">MALA — Buffet Lẩu Đài Loan</h2>
+          <p class="chapter-copy">
+            Ăn lẩu cay ấm bụng giữa mùa đông Hà Nội, nạp đầy năng lượng trước khi đi giải cứu đa vũ trụ cùng anh.
+          </p>
+          <div class="address-line">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Tầng B2, Khu R6, Vincom Mega Mall Royal City, 72A Nguyễn Trãi, Thanh Xuân, Hà Nội</span>
+          </div>
+          <a
+            class="btn-outline-mala"
+            href="https://www.google.com/maps/search/?api=1&query=MALA+Vincom+Mega+Mall+Royal+City+72A+Nguyen+Trai+Ha+Noi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+              <line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
+            </svg>
+            <span>Mở chỉ đường đến MALA</span>
+          </a>
+        </div>
+
+        <aside class="menu-slip" aria-label="Ghi chú bàn ăn MALA">
+          <div class="menu-slip-head">
+            <div class="menu-slip-head-left">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M16 14c0-2.5 2-3.5 2-6M24 13c0-2.5 2-3.5 2-6M32 14c0-2.5 2-3.5 2-6" stroke="#B62A24" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M8 22h32v2c0 8.8-7.2 15-16 15S8 32.8 8 24v-2Z" fill="#FFF4EC" stroke="#241614" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M24 22v17" stroke="#241614" stroke-width="1.5"/>
+                <path d="M6 22h36" stroke="#241614" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M17 39l-2 4M31 39l2 4" stroke="#241614" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M30 18l11-4M31 20l11-2" stroke="#B62A24" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <h3>Ghi chú bàn ăn</h3>
+            </div>
+            <span class="menu-slip-zone">B2 · R6</span>
+          </div>
+          <ul class="menu-slip-list">
+            <li>
+              <span class="slip-num">01</span>
+              <div>
+                <span class="slip-title">Nước lẩu cay ấm bụng</span>
+                <span class="slip-note">Hợp thời tiết se lạnh tối thứ Sáu ở Hà Nội</span>
+              </div>
+            </li>
+            <li>
+              <span class="slip-num">02</span>
+              <div>
+                <span class="slip-title">Thịt bò nhúng không giới hạn</span>
+                <span class="slip-note">Ăn thong thả hơn hai tiếng rồi mới qua rạp</span>
+              </div>
+            </li>
+            <li>
+              <span class="slip-num">03</span>
+              <div>
+                <span class="slip-title">Nhớ để bụng trống trước 20h</span>
+                <span class="slip-note">Chừa một góc nhỏ cho bắp rang bơ lúc sau nha</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </article>
+
+    <!-- CHAPTER 02: WALKING INTERMISSION -->
+    <article id="chapter-2" class="chapter-walk" aria-labelledby="walk-heading">
+      <div class="wrap">
+        <div class="walk-head">
+          <span class="walk-time">Chặng 02 · 22:15 – 22:45</span>
+          <h2 class="walk-title" id="walk-heading">Nghỉ giữa hiệp trên tầng B2</h2>
+        </div>
+
+        <div class="walk-path-box">
+          <svg width="100%" height="34" viewBox="0 0 820 34" role="img" aria-label="B2 Khu R6 đi bộ cùng tầng sang B2 Khu R4 mất khoảng 4 phút">
+            <text x="4" y="21" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#B62A24">B2 · Khu R6</text>
+            <line x1="115" y1="17" x2="700" y2="17" stroke="#241614" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5" />
+            <rect x="275" y="4" width="270" height="24" rx="12" fill="#FFF4EC" stroke="#241614" stroke-opacity="0.25" />
+            <text x="410" y="20" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="600" fill="#241614">Đi bộ cùng tầng B2 (~4 phút)</text>
+            <text x="816" y="21" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#14593E">B2 · Khu R4</text>
+          </svg>
+        </div>
+
+        <div class="walk-waypoints">
+          <div>
+            <span class="waypoint-num">01</span>
+            <span class="waypoint-title">Dạo nhẹ tiêu cơm</span>
+            <p class="waypoint-desc">Không cần ra ngoài gió lạnh, chỉ đi bộ thong thả ngay trong tầng B2.</p>
+          </div>
+          <div>
+            <span class="waypoint-num">02</span>
+            <span class="waypoint-title">Ghé quầy bắp rang bơ &amp; nước ngọt</span>
+            <p class="waypoint-desc">Combo bắp nước anh lo trọn gói trước khi vào phòng chiếu.</p>
+          </div>
+          <div>
+            <span class="waypoint-num">03</span>
+            <span class="waypoint-title">Ổn định chỗ ngồi trước 22:50</span>
+            <p class="waypoint-desc">Kịp lúc đèn rạp tắt và phần mở đầu suất công chiếu bắt đầu.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <footer class="page-turn-bar">
+      <div class="wrap page-turn-inner">
+        <a class="turn-link" href="./index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>Quay lại: Thư mời</span>
+        </a>
+        <span class="turn-indicator">Trang 02 / 04</span>
+        <a class="turn-link turn-link-next" href="./cinema.html">
+          <span>Tiếp theo: Vé Avengers: Doomsday</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

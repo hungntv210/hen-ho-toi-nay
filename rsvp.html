@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF4EC">
+  <title>Chuẩn Bị &amp; Chốt Kèo Tối Nay · 18/12/2026</title>
+  <meta name="description" content="Danh sách chuẩn bị trước 20:00 và xác nhận lịch hẹn tối nay 18/12/2026 tại Vincom Mega Mall Royal City.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="masthead-meta">
+      <div class="wrap masthead-meta-inner">
+        <span class="masthead-date">Thứ Sáu, 18 tháng 12, 2026</span>
+        <span class="masthead-place">Vincom Mega Mall Royal City · 72A Nguyễn Trãi</span>
+        <span class="masthead-countdown" id="masthead-countdown" aria-live="polite">Còn --:--:-- tới 20:00</span>
+      </div>
+    </div>
+    <nav class="wrap site-nav-row" aria-label="Điều hướng các trang">
+      <ul class="site-nav-list">
+        <li><a class="site-nav-link" href="./index.html"><span class="nav-num">01</span><span>Thư mời</span></a></li>
+        <li><a class="site-nav-link" href="./timeline.html"><span class="nav-num">02</span><span>Lộ trình</span></a></li>
+        <li><a class="site-nav-link" href="./cinema.html"><span class="nav-num">03</span><span>Vé phim</span></a></li>
+        <li><a class="site-nav-link" href="./rsvp.html" aria-current="page"><span class="nav-num">04</span><span>Chốt kèo</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="rsvp-stage" aria-label="Chuẩn bị và xác nhận lịch hẹn">
+      <div class="wrap rsvp-split">
+        <!-- Left: Checklist -->
+        <div>
+          <div class="col-heading-row">
+            <h1 class="col-heading">Chuẩn bị trước 20:00</h1>
+            <span class="check-counter" id="checklist-count">0/4</span>
+          </div>
+
+          <div class="checklist-group" id="checklist-list">
+            <label class="check-row">
+              <input type="checkbox" class="check-input">
+              <span class="check-text">
+                <span class="check-main">Áo khoác ấm</span>
+                <span class="check-sub">Tối muộn xem phim về trời lạnh lắm đó</span>
+              </span>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" class="check-input">
+              <span class="check-text">
+                <span class="check-main">Một chiếc bụng thật đói</span>
+                <span class="check-sub">Để dành chỗ chiến buffet lẩu MALA</span>
+              </span>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" class="check-input">
+              <span class="check-text">
+                <span class="check-main">Năng lượng 100%</span>
+                <span class="check-sub">Cùng nhau thức xem suất đêm 22:50</span>
+              </span>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" class="check-input">
+              <span class="check-text">
+                <span class="check-main">Nụ cười thật xinh</span>
+                <span class="check-sub">Còn lại mọi chuyện cứ để anh lo</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="checklist-done-note" id="checklist-toast" role="status">
+            Đủ 4/4 rồi, tối nay chỉ cần lên đồ thật xinh thôi nha em.
+          </div>
+
+          <div class="ticket-status-banner" id="ticket-status-banner">
+            <span id="ticket-status-text">Em có thể xem vé và đóng dấu giữ chỗ trên trang Vé phim (không bắt buộc).</span>
+            <a class="ticket-status-link" href="./cinema.html">Xem lại vé 22:50</a>
+          </div>
+        </div>
+
+        <!-- Right: RSVP -->
+        <div class="rsvp-panel">
+          <div class="col-heading-row">
+            <h2 class="col-heading">Em chốt kèo tối nay nha?</h2>
+          </div>
+
+          <div id="rsvp-controls">
+            <p class="rsvp-sub">
+              Xác nhận để nhận thẻ hẹn lưu niệm và lưu cả hai chặng vào lịch điện thoại nhé.
+            </p>
+
+            <button type="button" id="confirm-btn" class="btn-confirm">
+              Chốt kèo, tối nay đi luôn
+            </button>
+
+            <p class="dodge-caption" id="dodge-caption">Hoặc nếu em còn phân vân, thử bấm nút dưới đây:</p>
+
+            <div class="dodge-arena" id="dodge-arena">
+              <button type="button" id="dodge-btn" class="btn-dodge">
+                Để em suy nghĩ...
+              </button>
+            </div>
+          </div>
+
+          <div class="vip-pass-card" id="vip-pass-card" aria-live="polite">
+            <div class="vip-pass-head">
+              <div class="vip-pass-head-left">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20.5s-6.5-4.35-8.5-8.35C2 9.15 3.6 5.5 6.8 5.5c1.9 0 3.4 1.05 4.2 2.4.8-1.35 2.3-2.4 4.2-2.4 3.2 0 4.8 3.65 3.3 6.65-2 4-8.5 8.35-8.5 8.35Z" fill="rgba(182,42,36,0.14)"/>
+                </svg>
+                <span class="vip-pass-status">Đã chốt kèo thành công</span>
+              </div>
+              <span class="vip-pass-code">DATE-1812-MALA-DOOM</span>
+            </div>
+            <h3 class="vip-pass-title">Hẹn gặp em lúc 20:00 tối nay</h3>
+            <div class="vip-summary">
+              <div><strong>20:00</strong> · MALA (Buffet Lẩu Đài Loan) — Tầng B2, Khu R6 Royal City</div>
+              <div><strong>22:50</strong> · Avengers: Doomsday — CGV Royal City, Tầng B2, Khu R4</div>
+            </div>
+            <div class="vip-actions">
+              <button type="button" id="copy-msg-btn" class="btn-copy-msg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-msg-label">Sao chép tin nhắn gửi anh</span>
+              </button>
+              <button type="button" id="download-ics-btn" class="btn-ics">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="m9 16 3 3 3-3"/>
+                </svg>
+                <span>Lưu vào lịch (.ics)</span>
+              </button>
+              <button type="button" id="undo-rsvp-btn" class="btn-undo">Chọn lại</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-turn-bar">
+      <div class="wrap page-turn-inner">
+        <a class="turn-link" href="./cinema.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>Quay lại: Vé Avengers: Doomsday</span>
+        </a>
+        <span class="turn-indicator">Trang 04 / 04</span>
+        <a class="turn-link turn-link-next" href="./index.html">
+          <span>Về trang đầu</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
